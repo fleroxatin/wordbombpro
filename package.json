@@ -8,8 +8,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@fontsource/lilita-one": "^5.2.0",
-    "@fontsource/nunito": "^5.2.0",
+    "@fontsource/montserrat": "^5.3.1",
     "lucide": "^0.548.0",
     "peerjs": "^1.5.5"
   },

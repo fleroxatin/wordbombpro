@@ -3,60 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#242137">
+<meta name="theme-color" content="#7753c7">
 <title>Word Bomb Pro</title>
 <link rel="icon" href="./bomb.svg">
-  <script type="module" crossorigin src="./assets/index-hbNhRPHu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BDGEa3Yr.css">
+  <script type="module" crossorigin src="./assets/index-BUwOaAhM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DQFnvOBH.css">
 </head>
 <body>
 <header class="top">
- <div class="brand"><img src="./bomb.svg" alt=""><span>Word <b>Bomb</b></span><em>Pro</em></div>
- <nav aria-label="Game mode">
-  <button id="practice" aria-pressed="true"><i data-lucide="gamepad-2"></i>Practice</button>
-  <button id="online" aria-pressed="false"><i data-lucide="users-round"></i>Multiplayer</button>
- </nav>
- <div class="tools">
-  <button id="sound" aria-label="Mute sounds" title="Mute sounds"><i data-lucide="volume-2"></i></button>
-  <button id="help" aria-label="How to play" title="How to play"><i data-lucide="circle-help"></i></button>
-  <button id="settings" aria-label="Settings" title="Settings"><i data-lucide="settings"></i></button>
- </div>
+ <button id="online" title="Create or join a room"><span>WORDBOMB/<b id="code">PLAY</b></span><i data-lucide="earth"></i></button>
+ <button id="roomInfo"><span id="population"></span><strong id="title"></strong></button>
+ <button id="history" title="Word history"><i data-lucide="timer"></i><span id="elapsed">00:00:00</span><span id="total"></span></button>
+ <div class="audio"><button id="sound" aria-label="Mute"></button><input type="range" min="0" max="1" step="0.01" id="volume" aria-label="Volume"></div>
+ <button id="drawer" aria-label="Toggle sidebar" title="Toggle sidebar"><i data-lucide="play"></i></button>
 </header>
-<main id="field">
- <div class="rays"></div><div class="pattern"></div>
- <div class="utility">
-  <div><button id="history" aria-label="Word history" title="Word history"><i data-lucide="history"></i></button>
-  <button id="book" aria-label="UWG dictionary" title="UWG dictionary"><i data-lucide="book-open"></i></button></div>
-  <button id="invite" hidden></button>
-  <div><button id="chat" aria-label="Room chat" title="Room chat" hidden><i data-lucide="messages-square"></i></button><button id="restart" aria-label="Restart match" title="Restart match"><i data-lucide="rotate-ccw"></i></button><button id="pause" aria-label="Pause" title="Pause"><i data-lucide="pause"></i></button></div>
- </div>
- <section id="arena" aria-label="Word bomb table">
-  <div id="players"></div>
-  <div class="core">
-   <div id="device">
-    <svg viewBox="0 0 340 340" class="dial" aria-hidden="true">
-     <circle cx="170" cy="170" r="162" fill="#fff5db" stroke="#231f31" stroke-width="6"/>
-     <circle cx="170" cy="170" r="148" fill="none" stroke="#d9d1bb" stroke-width="17"/>
-     <circle id="gauge" cx="170" cy="170" r="148" pathLength="100" transform="rotate(-90 170 170)" fill="none" stroke="#36d9aa" stroke-linecap="round" stroke-width="17" stroke-dasharray="100"/>
-    </svg>
-    <img src="./bomb.svg" alt="" class="bomb">
-    <div class="spark"></div>
-    <div class="lettering"><strong id="prompt"></strong><div class="timer"><i data-lucide="timer"></i><span id="clock">12.0</span></div></div>
-    <div class="boom">BOOM!</div>
-   </div>
-   <div id="turn" role="status"></div>
+<main>
+ <section id="field">
+  <div class="rules"><button id="book" title="UWG dictionary">English (min. 500 wpp)</button><button id="settings">Show rules</button></div>
+  <div id="arena" aria-label="Word bomb table">
+   <div id="arrow"><svg viewBox="0 0 190 32"><path d="M12 11H133L162 10V2L190 16L162 30V22L133 21H12C4 21 4 11 12 11Z" fill="url(#yellow)"/><defs><linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffed89"/><stop offset=".65" stop-color="#ebca1f"/><stop offset="1" stop-color="#e8b82c"/></linearGradient></defs></svg></div>
+   <div id="device"><img class="bomb" src="./bomb.svg" alt=""><div class="spark"></div><b id="prompt"></b></div>
+   <div id="blast"></div>
+   <div id="players"></div>
   </div>
+  <footer>
+   <button id="seatAction" class="btn green"></button>
+   <div id="turn" role="status"></div>
+   <form id="answer" autocomplete="off" hidden>
+    <input id="word" maxlength="1500" placeholder="Type a word..." aria-label="Answer" enterkeyhint="send" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="none">
+    <button aria-label="Submit word"><i data-lucide="arrow-right"></i></button>
+    <div id="gauge"></div>
+   </form>
+   <div id="actionbar" hidden></div>
+   <div id="notice" role="status"></div>
+  </footer>
  </section>
- <section class="controls">
-  <div id="notice" role="status"></div>
-  <form id="answer" autocomplete="off">
-   <input id="word" maxlength="1500" placeholder="Type a word..." aria-label="Answer" enterkeyhint="send" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="none">
-   <button class="action" aria-label="Submit word"><i data-lucide="arrow-right"></i></button>
-  </form>
-  <div id="actionbar" hidden></div>
-  <div id="alphabet" aria-label="Letters used"></div>
- </section>
- <footer><button id="connection"><span></span><small>Loading UWG...</small></button><button id="profile"></button></footer>
+ <aside id="sidebar">
+  <section id="score" aria-label="Player statistics">
+   <table><thead><tr><th>Username</th><th>Words</th><th title="Alphabet completions">Alpha</th><th title="Hyphenated words">HP</th><th title="Words of 10 or more letters">Long</th><th title="Lives gained and lost">Lives</th><th title="Word time">WT</th><th>Typing</th><th title="Reaction time">React.</th></tr></thead><tbody id="stats"></tbody></table>
+  </section>
+  <nav aria-label="Sidebar">
+   <button id="chat" title="Chat" aria-label="Chat" data-pane="chatPane" aria-pressed="true"><i data-lucide="message-circle"></i></button>
+   <button title="Players" aria-label="Players" data-pane="peoplePane"><i data-lucide="users-round"></i></button>
+   <button title="Rooms" aria-label="Rooms" data-pane="roomPane"><i data-lucide="house"></i></button>
+   <button title="Preferences" aria-label="Preferences" data-pane="configPane"><i data-lucide="settings"></i></button>
+  </nav>
+  <section class="pane" id="chatPane">
+   <div id="messages" role="log"></div>
+   <form id="speak"><input aria-label="Chat" id="chatText" autocomplete="off" placeholder="Type here to chat" maxlength="200"></form>
+  </section>
+  <section class="pane options" id="peoplePane" hidden><div id="members"></div><div id="alphabet"></div><button id="profile">Player profile</button></section>
+  <section class="pane options" id="roomPane" hidden><button id="invite">Create or join a room</button><button id="practice">Back to practice</button><button id="pause">Pause</button><button id="restart">Restart match</button></section>
+  <section class="pane options" id="configPane" hidden><button id="help">How to play</button><button id="configRules">Match settings</button><button id="connection"></button><button id="lookup">UWG dictionary</button></section>
+ </aside>
 </main>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 </body>

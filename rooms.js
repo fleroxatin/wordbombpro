@@ -1,6 +1,6 @@
 import {Peer} from 'peerjs'
 const makeCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('')
-const prefix='wbp-room-v1-'
+const prefix='wbp-room-v2-'
 export class Room{
  constructor(code,profile,events){
   this.host=!code
@@ -14,7 +14,7 @@ export class Room{
   this.local=new BroadcastChannel(prefix+this.code)
   this.local.onmessage=({data})=>{
    if(!this.live||data.from===this.id)return
-   if(this.host&&data.hello&&this.links.size<3){
+   if(this.host&&data.hello&&this.links.size<15){
     const send=msg=>this.local.postMessage({from:this.id,to:data.from,msg})
     this.links.set(data.from,{send,time:Date.now()})
     send({type:'accept'})
@@ -57,10 +57,10 @@ export class Room{
    conn.on('error',()=>this.fail('Unable to reach the host.'))
   })
   peer.on('connection',conn=>{
-   if(!this.host||this.links.size>=3){conn.close();return}
+   if(!this.host||this.links.size>=15){conn.close();return}
    const id=crypto.randomUUID()
    conn.on('open',()=>{
-    if(this.links.size>=3){conn.close();return}
+    if(this.links.size>=15){conn.close();return}
     this.links.set(id,{time:Date.now(),send:data=>conn.send(data),close:()=>conn.close()})
    })
    conn.on('data',m=>{if(this.links.has(id))this.receive(id,m)})
