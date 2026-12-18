@@ -72,12 +72,31 @@ main{display:flex;position:relative;isolation:isolate;min-height:0}
  text-align:center;text-shadow:0 1px 3px #0009
 }
 .face,.portrait{position:relative;display:block;width:100%;height:100%}
-.lifeBar,.username,.played{position:absolute;left:50%;translate:-50% -50%;white-space:nowrap}
+.lifeBar,.username{position:absolute;left:50%;translate:-50% -50%;white-space:nowrap}
 .lifeBar{display:flex;top:0;justify-content:center;align-items:center}
 .life{width:1.02em;height:1em;filter:drop-shadow(0 1px 1px #0002)}
-.username,.played{overflow:hidden;text-overflow:ellipsis;pointer-events:auto;width:max-content;max-width:calc(135 * var(--u))}
-.username{top:-60%;font-weight:500}
-.played{top:151%;color:#aaa;text-transform:uppercase;min-height:1.25em}
+.username{top:-60%;font-weight:500;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;width:max-content;max-width:calc(135 * var(--u))}
+.played,#fullAnswer{text-transform:uppercase;white-space:nowrap;text-align:center}
+.played{
+ --edge:calc(var(--radius) * abs(var(--x)));
+ --outside:calc(48cqw - var(--edge));
+ --inside:calc(48cqw + var(--edge));
+ /* Recenter only when a long word would cross the arrow or the screen edge. */
+ --shift:clamp(50% - var(--inside),0px,var(--outside) - 50%);
+ position:absolute;left:50%;top:151%;
+ translate:calc(-50% + sign(var(--x)) * var(--shift)) -50%;
+ display:block;pointer-events:auto;width:max-content;max-width:calc(var(--inside) + var(--outside));
+ overflow:auto hidden;scrollbar-width:none;
+ color:#aaa;text-shadow:inherit;cursor:zoom-in
+}
+.beside .played{--inside:calc(var(--edge) - 98 * var(--u))}
+.lower .played{--inside:calc(var(--edge) - 8 * var(--u))}
+.above .played{--inside:calc(var(--edge) + 106 * var(--u))}
+#fullAnswer{
+ width:max-content;max-width:94vw;overflow:auto;
+ padding:16px;border:1px solid #ffffff45;border-radius:6px;background:#252124;color:white
+}
+#fullAnswer::backdrop{background:#0005}
 .active .played{color:white;font-weight:700}
 .hit{color:#48ec2a}
 .out .played,.out td:first-child{text-decoration:line-through}
@@ -208,7 +227,7 @@ dialog a,.tags{color:#a6ccff}
  .audio{margin:0;padding:0}
  .rules{font-size:13px}
  #arena{--u:min(.143cqh,.186cqw);--radius:min(33cqw,25cqh);--size:clamp(12px,calc(22 * var(--u)),17px)}
- .username,.played{max-width:29cqw}
+ .username{max-width:29cqw}
  .username{top:-70%}
  .played{top:162%}
  footer{gap:5px;padding:0 6px;height:max(52px,10.8%)}

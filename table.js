@@ -25,15 +25,36 @@ function point(s){
 }
 function word(node,text,fragment){
  const start=fragment?text.indexOf(fragment):-1
- node.title=text.toUpperCase()
+ node.hidden=!text
  if(start<0){node.textContent=text;return}
  const end=start+fragment.length
  node.replaceChildren(text.slice(0,start),label('span',text.slice(start,end),'hit'),text.slice(end))
 }
+// Measure the real glyphs, keeping very long entries readable by scrolling
+// instead of squeezing the letters horizontally.
+function fitAnswers(answers){
+ for(const node of answers)node.style.fontSize=''
+ const sizes=answers.map(node=>{
+  if(node.scrollWidth<=node.clientWidth)return
+  const normal=parseFloat(getComputedStyle(node).fontSize)
+  return Math.min(normal,Math.max(11,normal*(node.clientWidth-1)/node.scrollWidth))
+ })
+ answers.forEach((node,i)=>{
+  if(sizes[i])node.style.fontSize=sizes[i]+'px'
+ })
+ const live=answers.find(node=>node.parentElement.classList.contains('active'))
+ if(live)live.scrollLeft=live.scrollWidth
+}
+const fitTable=()=>fitAnswers([...$('players').querySelectorAll('.played:not([hidden])')])
+new ResizeObserver(fitTable).observe($('field'))
+document.fonts.addEventListener('loadingdone',fitTable)
 export function typing(s){
  if(s.phase!=='play')return
  const node=$('players').children[s.idx]?.querySelector('.played')
- if(node)word(node,s.typed,s.prompt)
+ if(node){
+  word(node,s.typed,s.prompt)
+  if(s.typed)fitAnswers([node])
+ }
 }
 function row(p){
  const tr=document.createElement('tr')
@@ -53,8 +74,11 @@ export function draw(s,me){
  const seats=s.players.map((p,i)=>{
   const here=s.phase==='play'&&i===s.idx
   const node=label('div','','seat'+(here?' active':'')+(p.alive?'':' out'))
-  node.style.setProperty('--x',Math.cos(radians(i)))
-  node.style.setProperty('--y',Math.sin(radians(i)))
+  const x=Math.cos(radians(i)),y=Math.sin(radians(i))
+  node.style.setProperty('--x',x)
+  node.style.setProperty('--y',y)
+  if(Math.abs(x)>.65)node.classList.add(y<.1?'beside':'lower')
+  if(y<-.9)node.classList.add('above')
   const name=label('div',p.name,'username')
   name.title=p.name
   const face=label('div','','face')
@@ -62,12 +86,18 @@ export function draw(s,me){
   const lives=label('div','','lifeBar')
   lives.innerHTML=p.alive?heart.repeat(Math.min(5,p.lives))+(p.lives>5?'+'+(p.lives-5):''):skull
   face.append(lives)
-  const answer=label('div','','played')
+  const answer=label('button','','played')
+  answer.type='button'
+  answer.popoverTargetElement=$('fullAnswer')
+  answer.onclick=()=>{
+   $('fullAnswer').replaceChildren(...Array.from(answer.childNodes,n=>n.cloneNode(true)))
+  }
   word(answer,here?s.typed:p.last,here?s.prompt:p.fragment)
   node.append(name,face,answer)
   return node
  })
  $('players').replaceChildren(...seats)
+ fitTable()
  $('stats').replaceChildren(...s.players.map(row))
  $('members').replaceChildren(...[...s.players,...s.watchers].map(p=>{
   const name=label('div',p.name+(p.id===me?' (you)':'')+(p.bot?' · Bot':'')+(s.watchers.includes(p)?' · Watching':''),'member')
