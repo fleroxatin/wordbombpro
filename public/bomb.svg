@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 410">
+ <defs>
+  <radialGradient id="shell" cx=".36" cy=".2" r=".78"><stop stop-color="#505169"/><stop offset=".64" stop-color="#302e43"/><stop offset="1" stop-color="#201e30"/></radialGradient>
+  <linearGradient id="steel"><stop stop-color="#757589"/><stop offset=".3" stop-color="#454557"/><stop offset="1" stop-color="#202030"/></linearGradient>
+ </defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#191726">
+  <path d="M223 100Q224 41 268 59T320 32" stroke-width="25"/>
+  <path d="M223 100Q224 41 268 59T320 32" stroke="#ffc85b" stroke-width="13"/>
+  <path d="M223 100Q224 41 268 59T320 32" stroke="#b96539" stroke-width="12" stroke-dasharray="3 12"/>
+  <g transform="rotate(18 220 99)" stroke-width="7">
+   <rect x="179" y="77" width="85" height="58" rx="9" fill="url(#steel)"/>
+   <rect x="175" y="69" width="93" height="23" rx="7" fill="#4c4c63"/>
+   <path d="M188 79h28" stroke="#9296b6" stroke-width="5"/>
+  </g>
+  <circle cx="180" cy="245" r="155" fill="url(#shell)" stroke-width="8"/>
+  <path d="M40 268C69 377 243 406 311 284C295 344 244 388 177 388S51 341 40 268" fill="#141321" stroke="none"/>
+  <path d="M65 184A126 126 0 0 1 128 128" stroke="#9397b6" stroke-width="17"/>
+  <path d="M150 121l7 -1" stroke="#9397b6" stroke-width="14"/>
+  <path d="M256 349q31-22 44-53" stroke="#55546d" stroke-width="8"/>
+  <path d="M52 211l2-5" stroke="#858baa" stroke-width="10"/>
+  <path d="M312 16L329 2L332 21L354 23L338 39L352 56L328 50L323 74L311 51L289 61L300 40L280 29L304 27L300 5Z" fill="#ff6941" stroke-width="4"/>
+  <path d="M319 16L324 29L340 28L328 36L335 46L322 42L317 57L313 42L300 46L307 35L296 31L313 30Z" fill="#fff9bf" stroke="none"/>
+ </g>
+</svg>
